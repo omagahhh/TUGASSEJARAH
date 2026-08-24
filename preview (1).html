@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Jejak Penjelajahan Dunia Timur</title>
+
+<style>
+
+/* =========================
+   DASAR
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Georgia, 'Times New Roman', serif;
+    background:#f4ead5;
+    color:#35261d;
+    line-height:1.7;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    z-index:1000;
+
+    background:rgba(48,30,20,.96);
+    padding:15px 6%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    box-shadow:0 4px 15px rgba(0,0,0,.3);
+}
+
+.logo{
+    color:#f5d58a;
+    font-size:22px;
+    font-weight:bold;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:22px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-size:14px;
+    transition:.3s;
+}
+
+nav ul li a:hover{
+    color:#f5d58a;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    min-height:100vh;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+    color:white;
+
+    padding:40px 8%;
+
+    background:
+    linear-gradient(rgba(35,22,15,.75),rgba(35,22,15,.88)),
+    url("https://commons.wikimedia.org/wiki/Special:FilePath/16th%20century%20Portuguese%20Spanish%20trade%20routes.png");
+
+    background-size:cover;
+    background-position:center;
+}
+
+.hero-content{
+    max-width:950px;
+}
+
+.hero h1{
+    font-size:58px;
+    color:#f4d58b;
+    text-shadow:3px 3px 5px #000;
+    margin-bottom:20px;
+}
+
+.hero h2{
+    font-size:25px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:18px;
+    max-width:750px;
+    margin:auto;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:30px;
+
+    background:#c58b3a;
+    color:white;
+
+    padding:13px 28px;
+    border-radius:30px;
+
+    text-decoration:none;
+    font-weight:bold;
+
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+    background:#e1b45c;
+}
+
+/* =========================
+   SECTION
+========================= */
+
+section{
+    padding:90px 8%;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.title h2{
+    font-size:38px;
+    color:#6d3d20;
+}
+
+.title p{
+    max-width:750px;
+    margin:10px auto;
+    color:#6e6259;
+}
+
+/* =========================
+   INTRO
+========================= */
+
+.intro{
+    background:#fff9ed;
+}
+
+.intro-box{
+    max-width:950px;
+    margin:auto;
+
+    background:white;
+    padding:35px;
+
+    border-radius:15px;
+
+    box-shadow:0 8px 25px rgba(74,45,25,.12);
+
+    border-top:5px solid #a66a2c;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.cards{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:25px;
+}
+
+.card{
+    background:#fffaf0;
+    border-radius:15px;
+    overflow:hidden;
+
+    box-shadow:0 8px 20px rgba(65,39,20,.12);
+
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100%;
+    height:190px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:25px;
+}
+
+.card h3{
+    color:#713e20;
+    margin-bottom:10px;
+}
+
+.badge{
+    display:inline-block;
+
+    background:#713e20;
+    color:white;
+
+    padding:4px 10px;
+
+    border-radius:20px;
+
+    font-size:12px;
+
+    margin-bottom:10px;
+}
+
+/* =========================
+   TOKOH
+========================= */
+
+.tokoh{
+    background:#e8d5b5;
+}
+
+.person{
+    background:#fff9ed;
+    border-radius:15px;
+    overflow:hidden;
+
+    box-shadow:0 8px 20px rgba(60,35,20,.15);
+}
+
+.person img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.person-info{
+    padding:25px;
+}
+
+.person-info h3{
+    color:#713e20;
+}
+
+/* =========================
+   RUTE
+========================= */
+
+.route{
+    background:#fffaf0;
+}
+
+.route-box{
+    max-width:1000px;
+    margin:25px auto;
+
+    background:#f1e2c7;
+
+    padding:25px;
+
+    border-left:6px solid #9a5d24;
+
+    border-radius:10px;
+}
+
+.route-box h3{
+    color:#6e3b1e;
+    margin-bottom:8px;
+}
+
+.route-line{
+    font-size:17px;
+    font-weight:bold;
+    color:#7b4a24;
+}
+
+/* =========================
+   WILAYAH
+========================= */
+
+.wilayah{
+    background:#ead9bc;
+}
+
+.region{
+    background:#fffaf1;
+    padding:25px;
+
+    border-radius:15px;
+
+    border-bottom:4px solid #9d6228;
+
+    box-shadow:0 5px 15px rgba(60,35,20,.1);
+}
+
+.region h3{
+    color:#713e20;
+    margin-bottom:10px;
+}
+
+/* =========================
+   KOLONIALISME
+========================= */
+
+.kolonial{
+    background:#fffaf0;
+}
+
+.step{
+    max-width:950px;
+    margin:25px auto;
+
+    display:flex;
+    gap:20px;
+
+    background:#f5e9d3;
+
+    padding:25px;
+
+    border-radius:15px;
+
+    box-shadow:0 5px 15px rgba(60,35,20,.1);
+}
+
+.number{
+    min-width:55px;
+    height:55px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:#713e20;
+    color:white;
+
+    border-radius:50%;
+
+    font-size:22px;
+    font-weight:bold;
+}
+
+.step h3{
+    color:#713e20;
+}
+
+/* =========================
+   TIMELINE
+========================= */
+
+.timeline{
+    max-width:900px;
+    margin:auto;
+
+    position:relative;
+}
+
+.timeline::before{
+    content:"";
+
+    position:absolute;
+
+    left:25px;
+    top:0;
+    bottom:0;
+
+    width:4px;
+
+    background:#9a5d24;
+}
+
+.event{
+    position:relative;
+
+    margin-bottom:30px;
+    padding-left:70px;
+}
+
+.event-dot{
+    position:absolute;
+
+    left:12px;
+    top:5px;
+
+    width:30px;
+    height:30px;
+
+    background:#713e20;
+
+    border-radius:50%;
+
+    border:5px solid #f4ead5;
+}
+
+.event-box{
+    background:white;
+
+    padding:25px;
+
+    border-radius:12px;
+
+    box-shadow:0 5px 15px rgba(50,30,15,.1);
+}
+
+.event-box h3{
+    color:#713e20;
+}
+
+/* =========================
+   ENDING
+========================= */
+
+.ending{
+    min-height:500px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+
+    color:white;
+
+    background:
+    linear-gradient(rgba(34,20,12,.88),rgba(34,20,12,.9)),
+    url("https://commons.wikimedia.org/wiki/Special:FilePath/16th%20century%20Spanish%20trade%20routes.png");
+
+    background-size:cover;
+    background-position:center;
+}
+
+.ending-content{
+    max-width:900px;
+}
+
+.ending h2{
+    font-size:45px;
+    color:#f4d58b;
+    margin-bottom:20px;
+}
+
+.ending p{
+    font-size:18px;
+}
+
+/* =========================
+   QUIZ
+========================= */
+
+.quiz{
+    background:#e6d1aa;
+}
+
+.quiz-box{
+    max-width:800px;
+    margin:auto;
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:15px;
+
+    box-shadow:0 8px 25px rgba(60,35,20,.15);
+}
+
+.question{
+    margin-bottom:25px;
+}
+
+.question button{
+    display:block;
+    width:100%;
+
+    margin:8px 0;
+
+    padding:12px;
+
+    border:1px solid #c9a675;
+
+    background:#fffaf0;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    text-align:left;
+
+    font-family:inherit;
+
+    transition:.2s;
+}
+
+.question button:hover{
+    background:#ead5b1;
+}
+
+#hasil{
+    margin-top:20px;
+
+    font-weight:bold;
+
+    font-size:18px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    background:#2e1c12;
+    color:white;
+
+    text-align:center;
+
+    padding:30px;
+}
+
+footer strong{
+    color:#f4d58b;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:800px){
+
+    nav{
+        flex-direction:column;
+        gap:10px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:12px;
+    }
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .hero h2{
+        font-size:20px;
+    }
+
+    section{
+        padding:70px 5%;
+    }
+
+    .step{
+        flex-direction:column;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav>
+
+    <div class="logo">
+        ⚓ JEJAK SEJARAH
+    </div>
+
+    <ul>
+
+        <li>
+            <a href="#home">Beranda</a>
+        </li>
+
+        <li>
+            <a href="#latar">Latar Belakang</a>
+        </li>
+
+        <li>
+            <a href="#tokoh">Tokoh</a>
+        </li>
+
+        <li>
+            <a href="#rute">Rute</a>
+        </li>
+
+        <li>
+            <a href="#wilayah">Wilayah</a>
+        </li>
+
+        <li>
+            <a href="#kolonial">Kolonialisme</a>
+        </li>
+
+        <li>
+            <a href="#ending">Ending</a>
+        </li>
+
+    </ul>
+
+</nav>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>
+            IMPERIALISME &
+            KOLONIALISME
+        </h1>
+
+        <h2>
+            Jejak Penjelajahan Bangsa Eropa Menuju Dunia Timur
+        </h2>
+
+        <p>
+            Website pembelajaran sejarah yang membahas latar belakang,
+            tokoh penjelajah, rute perjalanan, wilayah kekuasaan,
+            hasil penjelajahan, proses kolonialisme di Nusantara,
+            hingga berakhirnya masa penjajahan.
+        </p>
+
+        <a class="btn" href="#latar">
+            Mulai Belajar →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     LATAR BELAKANG
+========================= -->
+
+<section class="intro" id="latar">
+
+    <div class="title">
+
+        <h2>🇪🇸 Latar Belakang Bangsa Spanyol</h2>
+
+        <p>
+            Mengapa bangsa Spanyol melakukan penjelajahan samudra?
+        </p>
+
+    </div>
+
+
+    <div class="intro-box">
+
+        <p>
+            Pada akhir abad ke-15, bangsa-bangsa Eropa mulai melakukan
+            pelayaran jarak jauh untuk menemukan jalur perdagangan baru
+            menuju Asia. Salah satu negara yang aktif dalam penjelajahan
+            tersebut adalah Spanyol.
+        </p>
+
+        <br>
+
+        <p>
+            Jatuhnya Konstantinopel pada tahun 1453 ke tangan Kesultanan
+            Utsmaniyah membuat perdagangan Eropa dengan Asia melalui jalur
+            lama menjadi semakin sulit. Keadaan tersebut mendorong bangsa
+            Eropa mencari jalur laut menuju sumber rempah-rempah.
+        </p>
+
+        <br>
+
+        <p>
+            Bangsa Spanyol juga memiliki semangat <strong>3G</strong>:
+            <strong>Gold</strong> untuk memperoleh kekayaan,
+            <strong>Glory</strong> untuk mendapatkan kejayaan,
+            dan <strong>Gospel</strong> untuk menyebarkan agama Kristen.
+        </p>
+
+        <br>
+
+        <p>
+            Kemajuan teknologi pelayaran, navigasi, pembuatan kapal,
+            dan pemetaan juga membuat perjalanan melintasi samudra
+            menjadi semakin memungkinkan.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     3G
+========================= -->
+
+<section>
+
+    <div class="title">
+
+        <h2>🌍 Faktor Pendorong Penjelajahan</h2>
+
+        <p>
+            Beberapa alasan yang mendorong bangsa Eropa mencari dunia baru.
+        </p>
+
+    </div>
+
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="card-content">
+
+                <span class="badge">GOLD</span>
+
+                <h3>💰 Mencari Kekayaan</h3>
+
+                <p>
+                    Bangsa Eropa mencari rempah-rempah, emas,
+                    hasil bumi, dan komoditas bernilai tinggi
+                    untuk meningkatkan kekayaan negara.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-content">
+
+                <span class="badge">GLORY</span>
+
+                <h3>👑 Mencari Kejayaan</h3>
+
+                <p>
+                    Negara-negara Eropa bersaing memperluas
+                    pengaruh, wilayah kekuasaan, dan kejayaan
+                    kerajaan mereka.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-content">
+
+                <span class="badge">GOSPEL</span>
+
+                <h3>✝️ Menyebarkan Agama</h3>
+
+                <p>
+                    Para penjelajah juga membawa misi penyebaran
+                    agama Kristen ke wilayah-wilayah yang mereka
+                    datangi.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-content">
+
+                <span class="badge">TEKNOLOGI</span>
+
+                <h3>🧭 Kemajuan Navigasi</h3>
+
+                <p>
+                    Kompas, peta, kapal layar, dan pengetahuan
+                    navigasi membantu pelaut melakukan perjalanan
+                    melintasi samudra.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     TOKOH
+========================= -->
+
+<section class="tokoh" id="tokoh">
+
+    <div class="title">
+
+        <h2>⛵ Tokoh-Tokoh Penjelajah</h2>
+
+        <p>
+            Tokoh penting dari negara-negara Eropa yang melakukan
+            penjelajahan dan ekspansi ke dunia Timur.
+        </p>
+
+    </div>
+
+
+    <div class="cards">
+
+
+        <!-- PORTUGIS -->
+
+        <div class="person">
+
+            <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Vasco_da_Gama.png/640px-Vasco_da_Gama.png"
+            alt="Vasco da Gama">
+
+            <div class="person-info">
+
+                <span class="badge">
+                    PORTUGIS
+                </span>
+
+                <h3>Vasco da Gama</h3>
+
+                <p>
+                    Berlayar dari Portugal mengitari Tanjung Harapan
+                    menuju India. Perjalanannya membuka jalur laut
+                    langsung Eropa–India.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- SPANYOL -->
+
+        <div class="person">
+
+            <img
+            src="https://www.meisterdrucke.uk/kunstwerke/1260px/American_School_-_Christopher_Columbus_Ferdinand_Magellan_and_Vasco_de_Gama_c1940_%28colour_litho%29_-_%28MeisterDrucke-1492950%29.jpg"
+            alt="Ferdinand Magellan">
+
+            <div class="person-info">
+
+                <span class="badge">
+                    SPANYOL
+                </span>
+
+                <h3>Ferdinand Magellan</h3>
+
+                <p>
+                    Memimpin ekspedisi Spanyol ke arah barat,
+                    melewati Selat Magellan dan Samudra Pasifik,
+                    hingga mencapai Filipina.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- BELANDA -->
+
+        <div class="person">
+
+            <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Cornelis_de_Houtman.jpg/640px-Cornelis_de_Houtman.jpg"
+            alt="Cornelis de Houtman">
+
+            <div class="person-info">
+
+                <span class="badge">
+                    BELANDA
+                </span>
+
+                <h3>Cornelis de Houtman</h3>
+
+                <p>
+                    Memimpin pelayaran Belanda menuju Asia dan tiba
+                    di Banten pada 1596. Kedatangannya membuka jalan
+                    bagi ekspansi Belanda di Nusantara.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- INGGRIS -->
+
+        <div class="person">
+
+            <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Francis_Drake_Portrait.jpg/640px-Francis_Drake_Portrait.jpg"
+            alt="Francis Drake">
+
+            <div class="person-info">
+
+                <span class="badge">
+                    INGGRIS
+                </span>
+
+                <h3>Francis Drake</h3>
+
+                <p>
+                    Pelaut Inggris yang melakukan pelayaran mengelilingi
+                    dunia. Ekspedisinya juga mencapai kawasan Asia
+                    Tenggara.
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     RUTE
+========================= -->
+
+<section class="route" id="rute">
+
+    <div class="title">
+
+        <h2>🧭 Rute Perjalanan Menuju Dunia Timur</h2>
+
+        <p>
+            Jalur yang ditempuh para pelaut Eropa untuk mencapai
+            Asia dan kawasan Nusantara.
+        </p>
+
+    </div>
+
+
+    <div class="route-box">
+
+        <h3>🇵🇹 Portugis — Vasco da Gama</h3>
+
+        <p class="route-line">
+            Portugal → Pantai Barat Afrika → Tanjung Harapan
+            → Samudra Hindia → India → Asia Tenggara
+        </p>
+
+        <p>
+            Portugis memilih jalur timur dengan mengitari Afrika.
+            Jalur ini kemudian menjadi jalur penting perdagangan
+            Portugis menuju India dan Asia Tenggara.
+        </p>
+
+    </div>
+
+
+    <div class="route-box">
+
+        <h3>🇪🇸 Spanyol — Magellan</h3>
+
+        <p class="route-line">
+            Spanyol → Samudra Atlantik → Amerika Selatan
+            → Selat Magellan → Samudra Pasifik
+            → Filipina → Maluku
+        </p>
+
+        <p>
+            Ekspedisi Magellan mengambil jalur ke arah barat.
+            Setelah melewati Amerika Selatan dan Samudra Pasifik,
+            ekspedisi mencapai Filipina.
+        </p>
+
+    </div>
+
+
+    <div class="route-box">
+
+        <h3>🇳🇱 Belanda — Cornelis de Houtman</h3>
+
+        <p class="route-line">
+            Belanda → Tanjung Harapan → Samudra Hindia
+            → Selat Sunda → Banten
+        </p>
+
+        <p>
+            Belanda mengikuti jalur laut menuju Asia melalui
+            Tanjung Harapan dan Samudra Hindia hingga akhirnya
+            mencapai Banten.
+        </p>
+
+    </div>
+
+
+    <div class="route-box">
+
+        <h3>🇬🇧 Inggris — Francis Drake</h3>
+
+        <p class="route-line">
+            Inggris → Atlantik → Amerika Selatan
+            → Pasifik → Asia Tenggara
+        </p>
+
+        <p>
+            Inggris melakukan pelayaran global dan kemudian
+            mengembangkan hubungan perdagangan dengan wilayah
+            Asia.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     WILAYAH
+========================= -->
+
+<section class="wilayah" id="wilayah">
+
+    <div class="title">
+
+        <h2>🗺️ Wilayah yang Dikuasai / Dipengaruhi</h2>
+
+        <p>
+            Perlu dibedakan antara wilayah yang benar-benar menjadi
+            koloni dengan wilayah yang menjadi pusat perdagangan
+            atau pangkalan.
+        </p>
+
+    </div>
+
+
+    <div class="cards">
+
+
+        <div class="region">
+
+            <h3>🇵🇹 Portugis</h3>
+
+            <p>
+                Portugis menguasai atau membangun pusat perdagangan
+                di berbagai wilayah Asia, termasuk Malaka,
+                Maluku, Goa, dan Timor. Di Nusantara, Maluku menjadi
+                kawasan penting karena perdagangan cengkih dan pala.
+            </p>
+
+        </div>
+
+
+        <div class="region">
+
+            <h3>🇪🇸 Spanyol</h3>
+
+            <p>
+                Spanyol membangun kekuasaan utama di Filipina.
+                Dalam persaingan dengan Portugis, Spanyol juga
+                mencapai kawasan Maluku dan menjalin hubungan
+                dengan Tidore.
+            </p>
+
+        </div>
+
+
+        <div class="region">
+
+            <h3>🇳🇱 Belanda</h3>
+
+            <p>
+                Belanda melalui VOC kemudian membangun kekuasaan
+                yang luas di Nusantara. Batavia menjadi pusat
+                pemerintahan dan perdagangan penting.
+            </p>
+
+        </div>
+
+
+        <div class="region">
+
+            <h3>🇬🇧 Inggris</h3>
+
+            <p>
+                Inggris membangun jaringan perdagangan di Asia.
+                Di Nusantara, pengaruh Inggris pernah berkembang
+                terutama pada masa tertentu, termasuk ketika
+                Inggris menguasai Jawa pada 1811–1816.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     HASIL PENJELAJAHAN
+========================= -->
+
+<section>
+
+    <div class="title">
+
+        <h2>💎 Hasil yang Diperoleh</h2>
+
+        <p>
+            Penjelajahan menghasilkan pengetahuan geografis sekaligus
+            perubahan besar dalam perdagangan dan politik dunia.
+        </p>
+
+    </div>
+
+
+    <div class="cards">
+
+
+        <div class="card">
+
+            <div class="card-content">
+
+                <h3>Vasco da Gama</h3>
+
+                <p>
+                    Berhasil menemukan jalur laut dari Eropa
+                    menuju India melalui Tanjung Harapan.
+                    Jalur ini memperkuat posisi Portugis
+                    dalam perdagangan Samudra Hindia.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-content">
+
+                <h3>Ferdinand Magellan</h3>
+
+                <p>
+                    Ekspedisinya mencapai Filipina dan membuktikan
+                    kemungkinan perjalanan laut mengelilingi bumi.
+                    Ekspedisi tersebut kemudian diselesaikan oleh
+                    Juan Sebastián Elcano.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-content">
+
+                <h3>Cornelis de Houtman</h3>
+
+                <p>
+                    Pelayarannya mencapai Banten pada 1596 dan
+                    membuka jalan bagi ekspedisi-ekspedisi Belanda
+                    berikutnya menuju Nusantara.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-content">
+
+                <h3>Francis Drake</h3>
+
+                <p>
+                    Ekspedisinya menjadi salah satu pelayaran
+                    Inggris yang memperluas pengetahuan dan
+                    jaringan perdagangan Inggris di dunia.
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PROSES KOLONIALISME
+========================= -->
+
+<section class="kolonial" id="kolonial">
+
+    <div class="title">
+
+        <h2>⚔️ Proses Kolonialisme & Imperialisme di Nusantara</h2>
+
+        <p>
+            Prosesnya berlangsung bertahap, dari perdagangan,
+            monopoli, hingga penguasaan politik dan wilayah.
+        </p>
+
+    </div>
+
+
+    <div class="step">
+
+        <div class="number">1</div>
+
+        <div>
+
+            <h3>Kedatangan Bangsa Eropa</h3>
+
+            <p>
+                Bangsa Portugis menjadi salah satu bangsa Eropa
+                pertama yang mencapai kawasan Nusantara setelah
+                menguasai Malaka pada 1511.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="step">
+
+        <div class="number">2</div>
+
+        <div>
+
+            <h3>Persaingan Menguasai Rempah-Rempah</h3>
+
+            <p>
+                Maluku menjadi pusat perhatian karena menghasilkan
+                komoditas bernilai tinggi seperti cengkih dan pala.
+                Portugis, Spanyol, dan kemudian Belanda bersaing
+                mendapatkan akses perdagangan.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="step">
+
+        <div class="number">3</div>
+
+        <div>
+
+            <h3>Berdirinya VOC</h3>
+
+            <p>
+                Pada 1602 Belanda mendirikan VOC
+                (Vereenigde Oostindische Compagnie).
+                VOC memperoleh hak istimewa untuk berdagang,
+                membuat perjanjian, membangun benteng,
+                dan menggunakan kekuatan militer.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="step">
+
+        <div class="number">4</div>
+
+        <div>
+
+            <h3>Monopoli Perdagangan</h3>
+
+            <p>
+                VOC berusaha menguasai perdagangan rempah-rempah
+                dengan menerapkan berbagai kebijakan monopoli.
+                Salah satu pusat kekuasaan VOC adalah Batavia.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="step">
+
+        <div class="number">5</div>
+
+        <div>
+
+            <h3>Perlawanan Kerajaan Nusantara</h3>
+
+            <p>
+                Penguasaan dan monopoli Eropa menimbulkan berbagai
+                perlawanan dari kerajaan dan masyarakat Nusantara,
+                termasuk perlawanan di Maluku, Makassar, Jawa,
+                Sumatra, Bali, dan wilayah lainnya.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="step">
+
+        <div class="number">6</div>
+
+        <div>
+
+            <h3>Kolonialisme Pemerintah Belanda</h3>
+
+            <p>
+                Setelah VOC dibubarkan pada 1799, kekuasaan
+                di wilayah kolonial beralih kepada pemerintah
+                Belanda. Penguasaan wilayah dan administrasi
+                kolonial kemudian semakin berkembang.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     TIMELINE
+========================= -->
+
+<section>
+
+    <div class="title">
+
+        <h2>⏳ Timeline Sejarah</h2>
+
+        <p>
+            Peristiwa penting dari awal penjelajahan sampai
+            berakhirnya kolonialisme.
+        </p>
+
+    </div>
+
+
+    <div class="timeline">
+
+
+        <div class="event">
+
+            <div class="event-dot"></div>
+
+            <div class="event-box">
+
+                <h3>1453 — Konstantinopel</h3>
+
+                <p>
+                    Konstantinopel jatuh ke tangan Kesultanan Utsmaniyah.
+                    Bangsa Eropa semakin terdorong mencari jalur
+                    perdagangan laut menuju Asia.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="event">
+
+            <div class="event-dot"></div>
+
+            <div class="event-box">
+
+                <h3>1498 — Vasco da Gama</h3>
+
+                <p>
+                    Vasco da Gama mencapai India melalui jalur
+                    laut mengitari Afrika.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="event">
+
+            <div class="event-dot"></div>
+
+            <div class="event-box">
+
+                <h3>1511 — Portugis di Malaka</h3>
+
+                <p>
+                    Portugis merebut Malaka dan memperkuat
+                    jaringan perdagangannya menuju kawasan
+                    Asia Tenggara.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="event">
+
+            <div class="event-dot"></div>
+
+            <div class="event-box">
+
+                <h3>1521 — Ekspedisi Magellan di Filipina</h3>
+
+                <p>
+                    Ekspedisi Spanyol mencapai Filipina
+                    dalam perjalanan menuju dunia Timur.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="event">
+
+            <div class="event-dot"></div>
+
+            <div class="event-box">
+
+                <h3>1596 — Cornelis de Houtman</h3>
+
+                <p>
+                    Armada Belanda tiba di Banten dan membuka
+                    hubungan langsung Belanda dengan Nusantara.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="event">
+
+            <div class="event-dot"></div>
+
+            <div class="event-box">
+
+                <h3>1602 — VOC</h3>
+
+                <p>
+                    VOC didirikan untuk mengorganisasi dan
+                    memperkuat perdagangan Belanda di Asia.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="event">
+
+            <div class="event-dot"></div>
+
+            <div class="event-box">
+
+                <h3>1945 — Proklamasi Indonesia</h3>
+
+                <p>
+                    Indonesia memproklamasikan kemerdekaannya
+                    pada 17 Agustus 1945.
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     ENDING
+========================= -->
+
+<section class="ending" id="ending">
+
+    <div class="ending-content">
+
+        <h2>🇮🇩 Ending Perjalanan Sejarah</h2>
+
+        <p>
+            Penjelajahan samudra yang awalnya bertujuan mencari
+            jalur perdagangan dan rempah-rempah kemudian berkembang
+            menjadi persaingan antarnegara Eropa.
+        </p>
+
+        <br>
+
+        <p>
+            Persaingan tersebut melahirkan praktik monopoli,
+            imperialisme, dan kolonialisme di berbagai wilayah
+            Nusantara. Masyarakat Nusantara melakukan berbagai
+            bentuk perlawanan terhadap penguasaan asing.
+        </p>
+
+        <br>
+
+        <p>
+            Perjuangan bangsa Indonesia berlangsung dalam berbagai
+            bentuk hingga akhirnya mencapai puncak pada
+            <strong>Proklamasi Kemerdekaan 17 Agustus 1945</strong>.
+        </p>
+
+        <br>
+
+        <p>
+            <strong>
+                Sejarah mengajarkan bahwa kemerdekaan merupakan
+                hasil dari perjuangan panjang dan persatuan bangsa.
+            </strong>
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     QUIZ
+========================= -->
+
+<section class="quiz">
+
+    <div class="title">
+
+        <h2>📝 Uji Pemahaman</h2>
+
+        <p>
+            Coba jawab pertanyaan berikut!
+        </p>
+
+    </div>
+
+
+    <div class="quiz-box">
+
+        <div class="question">
+
+            <h3>1. Apa tujuan utama bangsa Eropa mencari jalur baru ke Asia?</h3>
+
+            <button onclick="jawab(1,'benar')">
+                A. Mencari rempah-rempah dan jalur perdagangan baru
+            </button>
+
+            <button onclick="jawab(1,'salah')">
+                B. Mencari Kutub Utara
+            </button>
+
+            <button onclick="jawab(1,'salah')">
+                C. Membangun universitas
+            </button>
+
+        </div>
+
+
+        <div class="question">
+
+            <h3>2. Siapa tokoh Portugis yang berhasil mencapai India melalui laut?</h3>
+
+            <button onclick="jawab(2,'benar')">
+                A. Vasco da Gama
+            </button>
+
+            <button onclick="jawab(2,'salah')">
+                B. Cornelis de Houtman
+            </button>
+
+            <button onclick="jawab(2,'salah')">
+                C. Ferdinand Magellan
+            </button>
+
+        </div>
+
+
+        <div class="question">
+
+            <h3>3. VOC didirikan pada tahun...</h3>
+
+            <button onclick="jawab(3,'salah')">
+                A. 1492
+            </button>
+
+            <button onclick="jawab(3,'benar')">
+                B. 1602
+            </button>
+
+            <button onclick="jawab(3,'salah')">
+                C. 1945
+            </button>
+
+        </div>
+
+
+        <div id="hasil"></div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <p>
+        ⚓ <strong>JEJAK SEJARAH</strong>
+    </p>
+
+    <p>
+        Website Pembelajaran Imperialisme & Kolonialisme
+    </p>
+
+    <p>
+        © 2026 — Materi Sejarah Indonesia
+    </p>
+
+</footer>
+
+
+<script>
+
+let skor = 0;
+let sudah = {};
+
+function jawab(nomor,hasil){
+
+    if(sudah[nomor]){
+        return;
+    }
+
+    sudah[nomor] = true;
+
+    if(hasil === "benar"){
+        skor++;
+    }
+
+    document.getElementById("hasil").innerHTML =
+        "Skor sementara: " + skor + " / 3";
+
+}
+
+</script>
+
+
+</body>
+</html>
